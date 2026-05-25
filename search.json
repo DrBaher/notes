@@ -1,0 +1,27 @@
+[
+  {
+    "text" : "\n# Flow Diagram\n\n```mermaid\ngraph TD\n    A[Read vault] --> B[Parse markdown]\n    B --> C[Render HTML]\n    C --> D[Display in WKWebView]\n    D --> A\n```\n\nDisplay math:\n\n$$\n\\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}\n$$\n\nEmbedded image (resolved later): ![[diagram.png]]\n",
+    "title" : "Flow",
+    "url" : "diagrams_Flow.html"
+  },
+  {
+    "title" : "Note A",
+    "url" : "notes_A.html",
+    "text" : "\n# Note A\n\nThis is the first note in the circular chain. It links to [[B]].\n\nBack to [[Welcome]].\n"
+  },
+  {
+    "title" : "Note B",
+    "url" : "notes_B.html",
+    "text" : "\n# Note B\n\nSecond note. Links to [[C]].\n"
+  },
+  {
+    "title" : "Note C",
+    "url" : "notes_C.html",
+    "text" : "\n# Note C\n\nThird note. Links back to [[A]], completing the cycle A → B → C → A.\n\nAlso references a [[Totally Missing Note]] that does not exist.\n"
+  },
+  {
+    "title" : "Welcome to Lettuce",
+    "url" : "Welcome.html",
+    "text" : "\n# Welcome\n\nLettuce is a native macOS reader for Markdown vaults. This note exercises the renderer.\n\nStart with [[A]], which forms a circular chain: [[A]] → [[B]] → [[C]] → back to [[A]].\nHere is a [link with an alias][[A|the first note]] and a [standard link](https:\/\/example.com).\n\nA reference to a [[Nonexistent Note]] should resolve to nothing (broken link).\n\n## Formatting\n\nText can be **bold**, *italic*, ~~struck through~~, or `inline code`. Math like $E = mc^2$\nrenders inline once KaTeX is wired.\n\n> [!note] This is a callout\n> Callouts use Obsidian's `> [!type]` syntax.\n\n> [!warning] Heads up\n> This one is a warning.\n\n> Just a plain blockquote, not a callout.\n\n## A table\n\n| Feature   | Status |\n| --------- | ------ |\n| Reading   | ✅     |\n| Linking   | 🔜     |\n| Agent API | 🔜     |\n\n## A task list\n\n- [x] Render markdown\n- [x] Parse wikilinks\n- [ ] Build the link graph\n- [ ] Embedded HTTP server\n\n## Code\n\n```swift\nlet greeting = \"hello\"   \/\/ [[ThisIsNotAWikilink]] inside code stays literal\nprint(greeting)\n```\n\nSee the [[diagrams\/Flow]] note for a Mermaid diagram.\n"
+  }
+]

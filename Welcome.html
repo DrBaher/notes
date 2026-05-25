@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Welcome to Lettuce — Notes</title>
+<link rel="stylesheet" href="assets/reader.css"><style>
+.site-header {
+  display:flex; align-items:center; gap:16px;
+  padding:0.55rem clamp(12px, 4vw, 24px);
+  min-height: var(--header-height, 3.25rem);
+  box-sizing: border-box;
+  border-bottom:1px solid color-mix(in srgb, currentColor 10%, transparent);
+  position:sticky; top:0; z-index:10;
+  background: color-mix(in srgb, Canvas 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header { background: Canvas; }
+}
+.site-header-title { font-weight:600; text-decoration:none; color:inherit;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lettuce-search { position:relative; flex:1 1 200px; max-width:360px; margin-left:auto; }
+.lettuce-search-input { width:100%; padding:6px 10px; border-radius:7px;
+  border:1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background:color-mix(in srgb, currentColor 4%, transparent); color:inherit; font:inherit;
+  box-sizing: border-box; }
+.lettuce-search-input:focus { outline: 2px solid color-mix(in srgb, currentColor 30%, transparent); outline-offset: 1px; }
+.lettuce-search-results { position:absolute; left:0; right:0; top:calc(100% + 4px);
+  list-style:none; margin:0; padding:4px 0; max-height:60vh; overflow-y:auto;
+  background:Canvas; border:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.16); z-index:20; }
+.lettuce-search-results li { margin:0; padding:0; }
+.lettuce-search-results a { display:block; padding:9px 12px; text-decoration:none; color:inherit; }
+.lettuce-search-results a:hover { background:color-mix(in srgb, currentColor 8%, transparent); }
+.lettuce-search-results .t { display:block; font-weight:600; }
+.lettuce-search-results .s { display:block; font-size:.85em; opacity:.75; margin-top:2px; }
+.lettuce-search-empty { padding:8px 12px; color:GrayText; font-size:.9em; }
+@media (max-width: 480px) {
+  .site-header { gap:10px; padding:0.5rem 12px; }
+  .site-header-title { font-size:0.95rem; }
+  .lettuce-search { max-width:none; }
+}
+</style><link rel="stylesheet" media="(prefers-color-scheme: light)" href="assets/hljs-light.css"><link rel="stylesheet" media="(prefers-color-scheme: dark)" href="assets/hljs-dark.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-header-title" href="index.html">Notes</a>
+  <div class="lettuce-search" data-url="search.json">
+    <input type="search" class="lettuce-search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+    <ul class="lettuce-search-results" hidden></ul>
+  </div>
+</header>
+<main class="lettuce-content">
+<header class="lettuce-meta"><h1 class="lettuce-title">Welcome to Lettuce</h1><div class="lettuce-tags"><span class="lettuce-tag">#demo</span><span class="lettuce-tag">#intro</span></div></header>
+<h1 id="welcome">Welcome</h1>
+<p>Lettuce is a native macOS reader for Markdown vaults. This note exercises the renderer.</p>
+<p>Start with <a class="wikilink" href="notes_A.html">A</a>, which forms a circular chain: <a class="wikilink" href="notes_A.html">A</a> → <a class="wikilink" href="notes_B.html">B</a> → <a class="wikilink" href="notes_C.html">C</a> → back to <a class="wikilink" href="notes_A.html">A</a>.
+Here is a [link with an alias]<a class="wikilink" href="notes_A.html">the first note</a> and a <a href="https://example.com" class="external" rel="noopener">standard link</a>.</p>
+<p>A reference to a <span class="wikilink unresolved">Nonexistent Note</span> should resolve to nothing (broken link).</p>
+<h2 id="formatting">Formatting</h2>
+<p>Text can be <strong>bold</strong>, <em>italic</em>, <del>struck through</del>, or <code>inline code</code>. Math like $E = mc^2$
+renders inline once KaTeX is wired.</p>
+<div class="callout callout-note" data-callout="note">
+<div class="callout-title">This is a callout</div>
+<div class="callout-body">
+<p>Callouts use Obsidian’s <code>&gt; [!type]</code> syntax.</p>
+</div>
+</div>
+<div class="callout callout-warning" data-callout="warning">
+<div class="callout-title">Heads up</div>
+<div class="callout-body">
+<p>This one is a warning.</p>
+</div>
+</div>
+<blockquote>
+<p>Just a plain blockquote, not a callout.</p>
+</blockquote>
+<h2 id="a-table">A table</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Linking</td>
+<td>🔜</td>
+</tr>
+<tr>
+<td>Agent API</td>
+<td>🔜</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-task-list">A task list</h2>
+<ul>
+<li class="task-list-item"><input type="checkbox" disabled checked /> <p>Render markdown</p>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled checked /> <p>Parse wikilinks</p>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <p>Build the link graph</p>
+</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <p>Embedded HTTP server</p>
+</li>
+</ul>
+<h2 id="code">Code</h2>
+<pre><code class="language-swift">let greeting = "hello"   // [[ThisIsNotAWikilink]] inside code stays literal
+print(greeting)
+</code></pre>
+<p>See the <a class="wikilink" href="diagrams_Flow.html">diagrams/Flow</a> note for a Mermaid diagram.</p>
+
+</main>
+<script src="assets/lettuce-search.js" defer></script><script src="assets/hljs.js"></script><script src="assets/katex.js"></script><script src="assets/autorender.js"></script><script>document.addEventListener('DOMContentLoaded',function(){if(window.hljs){document.querySelectorAll('pre code[class*="language-"]').forEach(function(b){try{hljs.highlightElement(b);}catch(e){}});}if(window.renderMathInElement){renderMathInElement(document.body,{output:'mathml',throwOnError:false,delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});}});</script>
+</body>
+</html>

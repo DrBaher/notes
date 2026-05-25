@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Flow — Notes</title>
+<link rel="stylesheet" href="assets/reader.css"><style>
+.site-header {
+  display:flex; align-items:center; gap:16px;
+  padding:0.55rem clamp(12px, 4vw, 24px);
+  min-height: var(--header-height, 3.25rem);
+  box-sizing: border-box;
+  border-bottom:1px solid color-mix(in srgb, currentColor 10%, transparent);
+  position:sticky; top:0; z-index:10;
+  background: color-mix(in srgb, Canvas 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header { background: Canvas; }
+}
+.site-header-title { font-weight:600; text-decoration:none; color:inherit;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lettuce-search { position:relative; flex:1 1 200px; max-width:360px; margin-left:auto; }
+.lettuce-search-input { width:100%; padding:6px 10px; border-radius:7px;
+  border:1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background:color-mix(in srgb, currentColor 4%, transparent); color:inherit; font:inherit;
+  box-sizing: border-box; }
+.lettuce-search-input:focus { outline: 2px solid color-mix(in srgb, currentColor 30%, transparent); outline-offset: 1px; }
+.lettuce-search-results { position:absolute; left:0; right:0; top:calc(100% + 4px);
+  list-style:none; margin:0; padding:4px 0; max-height:60vh; overflow-y:auto;
+  background:Canvas; border:1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.16); z-index:20; }
+.lettuce-search-results li { margin:0; padding:0; }
+.lettuce-search-results a { display:block; padding:9px 12px; text-decoration:none; color:inherit; }
+.lettuce-search-results a:hover { background:color-mix(in srgb, currentColor 8%, transparent); }
+.lettuce-search-results .t { display:block; font-weight:600; }
+.lettuce-search-results .s { display:block; font-size:.85em; opacity:.75; margin-top:2px; }
+.lettuce-search-empty { padding:8px 12px; color:GrayText; font-size:.9em; }
+@media (max-width: 480px) {
+  .site-header { gap:10px; padding:0.5rem 12px; }
+  .site-header-title { font-size:0.95rem; }
+  .lettuce-search { max-width:none; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-header-title" href="index.html">Notes</a>
+  <div class="lettuce-search" data-url="search.json">
+    <input type="search" class="lettuce-search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+    <ul class="lettuce-search-results" hidden></ul>
+  </div>
+</header>
+<main class="lettuce-content">
+<header class="lettuce-meta"><h1 class="lettuce-title">Flow</h1></header>
+<h1 id="flow-diagram">Flow Diagram</h1>
+<pre class="mermaid">graph TD
+    A[Read vault] --&gt; B[Parse markdown]
+    B --&gt; C[Render HTML]
+    C --&gt; D[Display in WKWebView]
+    D --&gt; A
+</pre>
+<p>Display math:</p>
+<p>$$
+\int_0^\infty e^{-x^2},dx = \frac{\sqrt{\pi}}{2}
+$$</p>
+<p>Embedded image (resolved later): <img class="wikilink-embed" src="diagram.png" alt="diagram.png" /></p>
+
+</main>
+<script src="assets/lettuce-search.js" defer></script><script src="assets/katex.js"></script><script src="assets/autorender.js"></script><script src="assets/mermaid.js"></script><script>document.addEventListener('DOMContentLoaded',function(){if(window.renderMathInElement){renderMathInElement(document.body,{output:'mathml',throwOnError:false,delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});}if(window.mermaid){var d=matchMedia('(prefers-color-scheme: dark)').matches;mermaid.initialize({startOnLoad:false,theme:d?'dark':'default'});mermaid.run({querySelector:'.mermaid'});}});</script>
+</body>
+</html>
